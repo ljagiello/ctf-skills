@@ -181,6 +181,7 @@ For complex scenarios (CSRF tokens, frontend encryption, JSON APIs, Basic Auth, 
 - Session forgery, hidden admin routes, JWT, OAuth, SAML, or weak trust boundaries: start with [auth-and-access.md](auth-and-access.md), [auth-jwt.md](auth-jwt.md), and [auth-infra.md](auth-infra.md).
 - Node.js apps, prototype pollution, VM sandboxes, or SSRF into internal services: add [node-and-prototype.md](node-and-prototype.md).
 - Smart contract frontends or blockchain-integrated apps: add [web3.md](web3.md).
+- Served source whose syntax highlighting looks wrong (comment-looking text that is code): BiDi controls (U+202E, U+2066-U+2069) reorder display only; send them percent-encoded. See [../ctf-misc/encodings.md](../ctf-misc/encodings.md#trojan-source-bidi-control-character-reordering-l3hctf-2021).
 
 ## Common Chain Shapes
 

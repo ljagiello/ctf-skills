@@ -477,7 +477,7 @@ strings suspicious.pdf | grep -E '/Type /Page|/Contents|/Kids'
 qpdf --linearize modified.pdf fixed.pdf
 ```
 
-**Key insight:** PDF viewers only render pages reachable from the `/Pages` tree root. Unreferenced objects are invisible but still present in the file. Check object cross-references: any content stream object not in `/Kids` may contain hidden data. `mutool clean -d` and `qpdf --show-object N` help inspect individual objects.
+**Key insight:** PDF viewers only render pages reachable from the `/Pages` tree root. Unreferenced objects are invisible but still present in the file. Check object cross-references: any content stream object not in `/Kids` may contain hidden data. `mutool clean -d` and `qpdf --show-object=N` help inspect individual objects.
 
 ---
 

@@ -145,6 +145,7 @@ deconv = wiener(img_arr, gaussian_psf(3.0), balance=0.003, clip=False)
 - **rdctd 6:** Flag in `/Producer` metadata field
 
 **Comprehensive PDF flag hunt checklist:**
+0. `grep -ao startxref file.pdf | wc -l` -- if more than one (and not just a linearized file's `startxref 0`), split out earlier revisions from the raw bytes *first*; step 7 analyses a rewritten copy that keeps only the latest revision. See [stego-advanced-2.md](stego-advanced-2.md#pdf-incremental-update-revision-recovery-squ1rrel-ctf-2026)
 1. `strings -a file.pdf | grep -o 'FLAG_FORMAT{[^}]*}'`
 2. `exiftool file.pdf` (all metadata fields)
 3. `pdfimages -all file.pdf img` + `zsteg -a img-*.ppm`
