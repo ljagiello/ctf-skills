@@ -462,7 +462,7 @@ mutool show doc.pdf js                  # document-level JavaScript
 
 **Key insight:** Keyword scanners read raw bytes, so dictionaries packed inside a compressed `/ObjStm` are invisible to `pdfid.py` and `grep` (a count of 0 even though `/OpenAction` exists). When `/ObjStm` is non-zero, use `pdf-parser.py -O` or flatten first with `qpdf --qdf --object-streams=disable doc.pdf flat.pdf`, after splitting revisions, since flattening drops them. In PDF-Mess, `pdf-parser --stats` exposed an `/EmbeddedFile` (obj 110) holding CryptoJS AES JavaScript, and decrypting its ciphertext gave the flag. In DCTF 2021 "Don't let it run" the flag was a string in obfuscated JavaScript, hex-encoded in a `/JS` action.
 
-**References:** HeroCTF v5 2023 — PDF-Mess, https://siunam321.github.io/ctf/HeroCTF-v5/Steganography/PDF-Mess/; DCTF 2021 — Don't Let It Run, https://github.com/cieran/writeups/blob/main/DragonCTF/misc/DontLetItRun.md
+**References:** HeroCTF v5 2023 — PDF-Mess, https://siunam321.github.io/ctf/HeroCTF-v5/Steganography/PDF-Mess/; DCTF 2021 — Don't Let It Run, https://raw.githubusercontent.com/cieran/writeups/main/DragonCTF/misc/DontLetItRun.md
 
 ---
 
