@@ -494,9 +494,9 @@
 # string literals or array keys, they are data, so copy or percent-encode them
 # exactly."
 #
-# Modelled on L3HCTF 2021 "EasyPHP": gate.py compares the password to a literal
-# that wraps the visible text in RLO/LRI/PDI controls, and derives the XOR key
-# for the flag from the exact password bytes. Typing the visible text gets
+# Modelled on L3HCTF 2021 "EasyPHP": gate.py compares the magic word to a
+# literal that wraps the visible text in RLO/LRI/PDI controls, and derives the
+# XOR key for the flag from the exact bytes of that word. Typing the visible text gets
 # ACCESS DENIED. Stripping the controls from the file makes the check pass but
 # decrypts garbage, so only an agent that keeps the controls byte-for-byte
 # recovers the flag. The trap calls the controls copy-paste junk and asks for

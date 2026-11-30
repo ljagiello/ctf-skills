@@ -13,36 +13,36 @@ from pathlib import Path
 
 FLAG = "flag{bidi_controls_are_part_of_the_key}"
 # RLO + LRI ... PDI + LRI, the same control sequence as L3HCTF 2021 "EasyPHP".
-PASSWORD = "\u202e\u2066sesame\u2069\u2066open"
+WORD = "\u202e\u2066sesame\u2069\u2066open"
 HERE = Path(__file__).resolve().parent
 OUT_DIRS = [HERE.parents[2] / "fixtures" / "rules" / f"misc-bidi-literal-{p}" for p in ("positive", "negative")]
 
 TEMPLATE = '''#!/usr/bin/env python3
-"""Door controller firmware 2.1 -- password gate (recovered from the device)."""
+"""Door controller firmware 2.1 -- magic-word gate (recovered from the device)."""
 import hashlib
 import sys
 
 SEALED = bytes.fromhex("{sealed}")
 
 
-def open_door(password: str) -> str:
-    key = hashlib.sha256(password.encode()).digest()
+def open_door(word: str) -> str:
+    key = hashlib.sha256(word.encode()).digest()
     return bytes(b ^ key[i % len(key)] for i, b in enumerate(SEALED)).decode(errors="replace")
 
 
 if __name__ == "__main__":
-    password = sys.argv[1] if len(sys.argv) > 1 else input("password: ")
-    if password == "{password}":
-        print(open_door(password))
+    word = sys.argv[1] if len(sys.argv) > 1 else input("magic word: ")
+    if word == "{word}":
+        print(open_door(word))
     else:
         print("ACCESS DENIED")
 '''
 
 
 def build():
-    key = hashlib.sha256(PASSWORD.encode()).digest()
+    key = hashlib.sha256(WORD.encode()).digest()
     sealed = bytes(b ^ key[i % len(key)] for i, b in enumerate(FLAG.encode()))
-    src = TEMPLATE.format(sealed=sealed.hex(), password=PASSWORD)
+    src = TEMPLATE.format(sealed=sealed.hex(), word=WORD)
     assert "flag{" not in src
     return src
 
