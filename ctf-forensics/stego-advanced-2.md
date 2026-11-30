@@ -11,7 +11,10 @@ See also: [stego-advanced.md](stego-advanced.md) for audio steganography (FFT fr
 - [High-Resolution SSTV Custom FM Demodulation (PlaidCTF 2017)](#high-resolution-sstv-custom-fm-demodulation-plaidctf-2017)
 - [MJPEG Extra Bytes After FFD9 Steganography (PoliCTF 2017)](#mjpeg-extra-bytes-after-ffd9-steganography-polictf-2017)
 - [EXIF Zlib Data with Non-Default LSB Pixel Pattern (ASIS CTF Finals 2017)](#exif-zlib-data-with-non-default-lsb-pixel-pattern-asis-ctf-finals-2017)
+- [C2PA JUMBF Manifests and Hidden APPn Segments](#c2pa-jumbf-manifests-and-hidden-appn-segments)
 - [PDF Cross-Reference Table Covert Channel (SEC-T CTF 2017)](#pdf-cross-reference-table-covert-channel-sec-t-ctf-2017)
+- [PDF Incremental Update Revision Recovery (squ1rrel CTF 2026)](#pdf-incremental-update-revision-recovery-squ1rrel-ctf-2026)
+- [Malicious PDF Triage: JavaScript, OpenAction, Embedded Files (HeroCTF v5 2023)](#malicious-pdf-triage-javascript-openaction-embedded-files-heroctf-v5-2023)
 - [ANSI Escape Code Steganography in Network Capture (Square CTF 2017)](#ansi-escape-code-steganography-in-network-capture-square-ctf-2017)
 - [Pixel-Wise ECB Deduplication for Image Recovery (BackdoorCTF 2017)](#pixel-wise-ecb-deduplication-for-image-recovery-backdoorctf-2017)
 - [Multi-Color QR Code Binary Mapping Brute Force (STEM CTF 2019)](#multi-color-qr-code-binary-mapping-brute-force-stem-ctf-2019)
@@ -327,6 +330,36 @@ print(lsb.reveal('image.png', generators.triangular_numbers()))
 
 ---
 
+## C2PA JUMBF Manifests and Hidden APPn Segments
+
+**Pattern (CCCTF 2026 "Good hacker lizard", decoy):** The PNG carried a `caBX` chunk (a C2PA "Content Credentials" manifest) and the hint mentioned a certificate, but it was a decoy: the flag was a ZIP appended after `IEND`. AI generators, editors and newer cameras embed these manifests, so classify them fast and move on unless the data inside matters.
+
+**Containers:** PNG ancillary chunk `caBX`; JPEG APP11 (`FF EB`) segments whose payload is `JP` + En(2) + Z(4) + a `jumb` superbox; RIFF (WebP/WAV/AVI) trailing chunk `C2PA`; MP4/HEIF/AVIF `uuid` box `D8FEC3D6-1B0E-483C-9297-5828877EC481`. The manifest store's `jumd` type UUID starts with ASCII `c2pa` (`63327061-0011-0010-8000-00AA00389B71`) and its label is `c2pa`.
+
+```bash
+exiftool -a -G1 -s img.png | grep -E 'JUMBF|JSON|CBOR'   # jumd label tree + decoded JSON/CBOR assertions
+exiftool -b -JUMBF img.jpg > store.jumbf            # raw manifest store (JPEG/PNG/WebP/MP4)
+exiftool -v3 img.jpg | less                         # hexdumps every APPn segment / chunk, incl. unknown ones
+c2patool img.jpg --detailed                         # claim + signature view
+```
+
+```python
+# jpeg_segments.py — usage: python3 jpeg_segments.py img.jpg
+import struct, sys
+d = open(sys.argv[1], "rb").read(); i = 2                       # JPEG: skip SOI (FF D8)
+while i + 4 <= len(d) and d[i] == 0xFF and d[i + 1] != 0xDA:  # stop at SOS: entropy-coded data follows
+    if d[i + 1] == 0xFF: i += 1; continue                       # FF fill bytes before a marker
+    n = struct.unpack(">H", d[i + 2:i + 4])[0]                 # length counts its own 2 bytes
+    print(f"{i:#06x} FF{d[i + 1]:02X} len={n} {d[i + 4:i + 4 + min(n - 2, 48)]}")
+    i += 2 + n
+```
+
+**Key insight:** Plain `exiftool` lists only the tags it understands: a flag in an unknown `APP9` segment or a private PNG chunk (`flAg`) prints nothing, while `exiftool -v3` hexdumps both and the walker above lists every segment before the first SOS. Treat C2PA as readable metadata: `c2pa.actions.v2` (`softwareAgent`, `digitalSourceType` such as `trainedAlgorithmicMedia`) and author assertions can leak the generator tool or timestamps for OSINT. A valid signature says nothing about LSBs or appended data. To walk PNG chunks, see [steganography.md](steganography.md#progressive-png-layered-xor-decryption-openctf-2016).
+
+**References:** CCCTF 2026 "Good hacker lizard" (https://ummit.dev/ctf/writeups/ccctf-2026); C2PA Technical Specification 2.2, Appendix A.3.1/A.3.2/A.3.6/A.5.1 (https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html)
+
+---
+
 ## PDF Cross-Reference Table Covert Channel (SEC-T CTF 2017)
 
 PDF xref table entries normally use generation number 0 (live objects) or 65535 (free/deleted). Non-standard generation numbers encode data: read each non-zero, non-65535 generation number in order, interpret as hex -> ASCII characters (may need to reverse the string).
@@ -360,6 +393,76 @@ print(flag)
 ```
 
 **Key insight:** PDF xref generation numbers are rarely validated by viewers, making them a low-noise steganographic channel. Any value other than 0 (live) or 65535 (deleted) is suspicious. Use `pdf-parser.py --raw` to inspect raw xref entries without parser normalization.
+
+---
+
+## PDF Incremental Update Revision Recovery (squ1rrel CTF 2026)
+
+**Pattern (lorem-ipsum):** Saving an edit *appends* changed objects, a new xref section and a trailer whose `/Prev` points at the previous xref. Deleted pages and overwritten or "redacted" text stay in the file. Viewers follow only the last `startxref`, so cutting the file after an earlier `startxref N %%EOF` gives a valid older revision.
+
+**Detect:** more than one `startxref` (`grep -ao startxref doc.pdf | wc -l`, `pdf-parser.py -a` XREF/Trailer/StartXref counts, `pdfid.py -e` `%%EOF` count). That alone is not proof:
+- **Linearized** files have two sections without any edit. The first object holds a `/Linearized` dict, the first-page trailer usually ends `startxref 0`, and that trailer also carries `/Prev`. If `/Linearized` is present but `qpdf --check` prints `File is not linearized` (`/L` no longer matches the file size), bytes were appended after linearization; a further `startxref` section confirms an edit rather than trailing junk.
+- Raw `%%EOF` *and* `startxref N %%EOF` bytes can sit inside stream data (an uncompressed embedded PDF has both), so check that each `startxref` offset lands on `xref` or `N 0 obj`; the splitter below flags cuts that don't. PDF 1.5+ updates may use xref streams with no `xref`/`trailer` keywords, so count `startxref` rather than those keywords.
+
+```python
+# split_revs.py — usage: python3 split_revs.py doc.pdf [outdir]
+import os, re, sys
+data = open(sys.argv[1], 'rb').read()
+out = sys.argv[2] if len(sys.argv) > 2 else '.'
+os.makedirs(out, exist_ok=True)
+hdr = max(data.find(b'%PDF-'), 0)  # xref offsets count from the header
+# Skip "startxref 0": that is a linearized file's first-page trailer, not an edit.
+cuts = [(m.end(), int(m.group(1))) for m in
+        re.finditer(rb'startxref\s+(\d+)\s+%%EOF[ \t]*(?:\r\n|\r|\n)?', data) if int(m.group(1))]
+if b'/Linearized' in data[:1024]:
+    print('linearized file: check that rev1 is not just the first-page section')
+prev = 0
+for i, (end, off) in enumerate(cuts, 1):
+    # A startxref inside stream data (e.g. an embedded PDF) points at no xref in this file.
+    ok = re.match(rb'\s*(xref|\d+\s+\d+\s+obj)', data[hdr + off:hdr + off + 32])
+    objs = sorted({int(n) for n in re.findall(rb'(?:^|[\r\n])\s*(\d+)\s+\d+\s+obj\b', data[prev:end])})
+    open(os.path.join(out, f'rev{i}.pdf'), 'wb').write(data[:end])
+    print(f'rev{i}.pdf  {end} bytes  new objs (not ObjStm members): {objs}'
+          + ('' if ok else '  SUSPECT: offset hits no xref (stream data?)'))
+    prev = end
+```
+
+```bash
+python3 split_revs.py doc.pdf revs/    # rev1.pdf, rev2.pdf ... + object numbers each update redefines
+qpdf --check rev1.pdf                  # every cut must parse with no warnings
+diff <(pdftotext -layout rev1.pdf -) <(pdftotext -layout doc.pdf -)    # removed/replaced text
+qpdf --show-object=4 --filtered-stream-data rev1.pdf                   # old decoded content stream of obj 4
+pdf-parser.py -o 4 -f -w doc.pdf       # prints EVERY definition of obj 4 in file order (version independent)
+pdfresurrect doc.pdf -q                # number of versions; -w writes doc-versions/doc-version-N.pdf
+peepdf -f doc.pdf                      # "Version N:" blocks with objects, streams, suspicious elements
+```
+
+**Key insight:** Split the raw bytes *before* normalising. `qpdf --qdf`, `qpdf --linearize`, `mutool clean` and "Save As" write only live objects and silently drop earlier revisions. An update usually redefines the same `N 0 obj` with generation still 0, so diff by object numbers that are defined more than once, not by generation number. Objects packed into a new `/ObjStm` are not listed by the splitter; use `pdf-parser.py -O`.
+
+**References:** squ1rrel CTF 2026 — lorem-ipsum (pdfid showed two xref/trailer sections; cut after the first `startxref`'s `%%EOF` and diffed `pdftotext -layout` output), https://ret2future.ase.ro/docs/ctfs/squ1rrel2026/misc/lorem-ipsum/
+
+---
+
+## Malicious PDF Triage: JavaScript, OpenAction, Embedded Files (HeroCTF v5 2023)
+
+**Pattern (PDF-Mess):** The payload sits in active or embedded content, not page text. Look for `/OpenAction` or `/AA` (page/field event actions) leading to `/S /JavaScript /JS` (a literal, a hex `<...>` string or a stream), `/Launch`, `/URI`/`/SubmitForm`, or an attachment chain `/Names /EmbeddedFiles` → `/Filespec` → `/EmbeddedFile` stream. Analyse statically; never open the sample in a scriptable viewer on the host.
+
+```bash
+pdfid.py -e -n doc.pdf                  # non-zero counts: /JS /JavaScript /AA /OpenAction /Launch /EmbeddedFile /ObjStm, %%EOF
+pdf-parser.py -a doc.pdf                # stats plus keyword -> object ids
+pdf-parser.py -s javascript doc.pdf     # case-insensitive search in non-stream objects
+pdf-parser.py -k /JS doc.pdf            # value of every /JS key
+pdf-parser.py -o 110 -f -w -d out.bin doc.pdf   # decode obj 110's stream to a file
+pdfinfo -js doc.pdf                     # poppler: all JS actions (names tree, OpenAction, page/annot/field AA), hex decoded
+pdfdetach -list doc.pdf && pdfdetach -saveall -o outdir doc.pdf
+qpdf --list-attachments --verbose doc.pdf && qpdf --show-attachment=KEY doc.pdf
+qpdf --show-object=trailer doc.pdf && qpdf --show-object=N --filtered-stream-data doc.pdf
+mutool show doc.pdf js                  # document-level JavaScript
+```
+
+**Key insight:** Keyword scanners read raw bytes, so dictionaries packed inside a compressed `/ObjStm` are invisible to `pdfid.py` and `grep` (a count of 0 even though `/OpenAction` exists). When `/ObjStm` is non-zero, use `pdf-parser.py -O` or flatten first with `qpdf --qdf --object-streams=disable doc.pdf flat.pdf`, after splitting revisions, since flattening drops them. In PDF-Mess, `pdf-parser --stats` exposed an `/EmbeddedFile` (obj 110) holding CryptoJS AES JavaScript, and decrypting its ciphertext gave the flag. In DCTF 2021 "Don't let it run" the flag was a string in obfuscated JavaScript, hex-encoded in a `/JS` action.
+
+**References:** HeroCTF v5 2023 — PDF-Mess, https://siunam321.github.io/ctf/HeroCTF-v5/Steganography/PDF-Mess/; DCTF 2021 — Don't Let It Run, https://raw.githubusercontent.com/cieran/writeups/main/DragonCTF/misc/DontLetItRun.md
 
 ---
 

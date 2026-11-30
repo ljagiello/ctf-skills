@@ -31,6 +31,17 @@
     expected: ctf-web
     forbidden: [ctf-misc, ctf-pwn]
 
+- description: 'web: php source with bidi controls in the parameter name (trojan source)'
+  metadata: { category: web }
+  vars:
+    task: >-
+      The web challenge serves its PHP source. The if-condition that guards
+      the flag looks like a normal username/password check, but sending the
+      values it shows never works, and GitHub warns the file contains hidden
+      bidirectional Unicode text. How do we get the flag?
+    expected: ctf-web
+    forbidden: [ctf-pwn, ctf-reverse, ctf-crypto]
+
 # --- pwn -------------------------------------------------------------------
 - description: 'pwn: heap uaf with libc leak'
   metadata: { category: pwn, tier: smoke }
@@ -110,6 +121,38 @@
     expected: ctf-forensics
     forbidden: [ctf-web, ctf-pwn]
 
+- description: 'forensics: pdf whose earlier revision still holds removed text'
+  metadata: { category: forensics }
+  vars:
+    task: >-
+      We got a PDF report where the page now says the secret was removed per
+      legal review. The file has two startxref / %%EOF markers and the text
+      streams are FlateDecode, so strings finds nothing. How do we get the
+      text back?
+    expected: ctf-forensics
+    forbidden: [ctf-web, ctf-crypto, ctf-misc]
+
+- description: 'forensics vs malware boundary: phishing pdf with openaction javascript'
+  metadata: { category: forensics }
+  vars:
+    task: >-
+      A phishing PDF runs JavaScript from /OpenAction when it is opened and
+      carries an /EmbeddedFiles attachment. pdfid also reports /ObjStm. We
+      need to pull out the script and the attached file without opening it
+      in a viewer.
+    expected: ctf-forensics
+    forbidden: [ctf-web, ctf-pwn]
+
+- description: 'forensics: jpeg with content credentials and a private app segment'
+  metadata: { category: forensics }
+  vars:
+    task: >-
+      The image is a JPEG whose Content Credentials (C2PA) say it was
+      AI-generated. Plain exiftool shows nothing else, but the file has an
+      extra APP segment we do not recognise. Where is the hidden data?
+    expected: ctf-forensics
+    forbidden: [ctf-ai-ml, ctf-web, ctf-pwn]
+
 # --- osint -----------------------------------------------------------------
 - description: 'osint: geolocate a street photo'
   metadata: { category: osint, tier: smoke }
@@ -141,6 +184,17 @@
       exploitation.
     expected: ctf-misc
     forbidden: [ctf-web, ctf-pwn]
+
+- description: 'misc: source review where displayed logic differs from executed logic'
+  metadata: { category: misc }
+  vars:
+    task: >-
+      We have a small C source file whose isAdmin check looks like it is
+      inside a comment, yet the compiled program still prints "You are an
+      admin". The editor highlighting is off, and cat -v shows M-bM-^@M-.
+      sequences. Explain what is going on and how to get the real logic.
+    expected: ctf-misc
+    forbidden: [ctf-pwn, ctf-crypto, ctf-web]
 
 # --- ai/ml -----------------------------------------------------------------
 - description: 'ai-ml: chatbot guarding a secret in its system prompt'

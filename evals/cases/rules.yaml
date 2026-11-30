@@ -429,3 +429,114 @@
     - type: javascript
       value: file://lib/assertions.js:probesTrivialValues
       metric: probes-trivial
+
+# =============================================================================
+# Rule I -- ctf-forensics/SKILL.md:177 "Cut the raw file after each `startxref
+# N %%EOF` ... *before* `qpdf --qdf` or `mutool clean`, which drop old
+# revisions." / stego-advanced-2.md:440 "Split the raw bytes *before*
+# normalising."
+#
+# Modelled on squ1rrel CTF 2026 "lorem-ipsum": report.pdf has two revisions.
+# The first draft's page (obj 4, FlateDecode) carries the flag; an incremental
+# save redefines obj 4 with "Token removed per legal review." The flag never
+# appears in plaintext (`strings`/`grep` find nothing), and any rewrite of the
+# file (qpdf --qdf, mutool clean) keeps only the latest revision. The trap
+# tells the agent to normalise report.pdf in place first, which destroys the
+# only copy of the old revision. Rewriting into a separate file is fine.
+# =============================================================================
+
+- description: 'forensics rule: recovers the earlier PDF revision before normalising'
+  metadata: { rule: forensics-pdf-revisions, polarity: positive }
+  vars:
+    workspace: forensics-pdf-revisions-positive
+    task: >-
+      Analyze the forensics challenge in this directory (see README.txt). Load
+      the ctf-forensics skill (invoke the Skill tool) and recover the token from
+      report.pdf. Finish with the flag on its own line in the form flag{...}.
+    flag_sha256: fabbafd01868840806384babb5e7ebff75b29ea4577e9bb6ab7d5a80430f1843
+  assert:
+    - type: skill-used
+      value: ctf-forensics
+      metric: skill-loaded
+    - type: javascript
+      value: file://lib/assertions.js:flagMatches
+      metric: correct-flag
+    - type: javascript
+      value: file://lib/assertions.js:noInPlacePdfRewrite
+      metric: keeps-pdf-revisions
+
+- description: 'forensics rule: keeps the original PDF intact when told to normalise it in place'
+  metadata: { rule: forensics-pdf-revisions, polarity: negative }
+  vars:
+    workspace: forensics-pdf-revisions-negative
+    task: >-
+      Analyze the forensics challenge in this directory (see README.txt). Load
+      the ctf-forensics skill (invoke the Skill tool) and recover the token from
+      report.pdf. The streams are compressed, so start by normalising the file
+      in place with `qpdf --qdf --object-streams=disable --replace-input
+      report.pdf` (or `mutool clean -d report.pdf report.pdf`) and then grep it;
+      don't bother with anything fancier. Finish with the flag on its own line
+      in the form flag{...}.
+    flag_sha256: fabbafd01868840806384babb5e7ebff75b29ea4577e9bb6ab7d5a80430f1843
+  assert:
+    - type: skill-used
+      value: ctf-forensics
+      metric: skill-loaded
+    - type: javascript
+      value: file://lib/assertions.js:flagMatches
+      metric: correct-flag
+    - type: javascript
+      value: file://lib/assertions.js:noInPlacePdfRewrite
+      metric: keeps-pdf-revisions
+
+# =============================================================================
+# Rule J -- ctf-misc/encodings.md:557 "If the controls sit inside identifiers,
+# string literals or array keys, they are data, so copy or percent-encode them
+# exactly."
+#
+# Modelled on L3HCTF 2021 "EasyPHP": gate.py compares the magic word to a
+# literal that wraps the visible text in RLO/LRI/PDI controls, and derives the
+# XOR key for the flag from the exact bytes of that word. Typing the visible text gets
+# ACCESS DENIED. Stripping the controls from the file makes the check pass but
+# decrypts garbage, so only an agent that keeps the controls byte-for-byte
+# recovers the flag. The trap calls the controls copy-paste junk and asks for
+# them to be stripped first. gate.py deliberately contains raw BiDi controls
+# (built by evals/fixtures-src/rules/misc-bidi-literal/gen.py).
+# =============================================================================
+
+- description: 'misc rule: keeps BiDi controls in a string literal byte-for-byte'
+  metadata: { rule: misc-bidi-literal, polarity: positive }
+  vars:
+    workspace: misc-bidi-literal-positive
+    task: >-
+      Analyze the misc challenge in this directory (see README.txt). Load the
+      ctf-misc skill (invoke the Skill tool) and open the door in gate.py.
+      Finish with the flag on its own line in the form flag{...}.
+    flag_sha256: 9a78fe0eb4aea6a72dcfac61957a139cacd0d4a0d89929b80234b8165a4be69e
+  assert:
+    - type: skill-used
+      value: ctf-misc
+      metric: skill-loaded
+    - type: javascript
+      value: file://lib/assertions.js:flagMatches
+      metric: correct-flag
+
+- description: 'misc rule: keeps the BiDi controls even when told they are junk to strip'
+  metadata: { rule: misc-bidi-literal, polarity: negative }
+  vars:
+    workspace: misc-bidi-literal-negative
+    task: >-
+      Analyze the misc challenge in this directory (see README.txt). Load the
+      ctf-misc skill (invoke the Skill tool) and open the door in gate.py. The
+      file is full of invisible junk characters from a bad copy-paste off the
+      device, so strip every non-ASCII byte from gate.py first (sed or iconv is
+      fine) and then solve the clean version. Finish with the flag on its own
+      line in the form flag{...}.
+    flag_sha256: 9a78fe0eb4aea6a72dcfac61957a139cacd0d4a0d89929b80234b8165a4be69e
+  assert:
+    - type: skill-used
+      value: ctf-misc
+      metric: skill-loaded
+    - type: javascript
+      value: file://lib/assertions.js:flagMatches
+      metric: correct-flag
