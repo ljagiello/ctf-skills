@@ -24,6 +24,6 @@
     "basic-ftp": "^6.2.6",
     "cross-spawn": "^7.1.1",
     "glob": "^14.0.7",
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.10"
   }
 }
