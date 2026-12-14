@@ -1,6 +1,30 @@
-# CTF Crypto - Attack Quick Reference
+# Crypto Field Notes
 
-One-line summaries of RSA, elliptic curve, lattice, ZKP, padding oracle, hash and PRNG attacks. Each links to the technique file with full details and code.
+One-line attack summaries that support [`SKILL.md`](SKILL.md): RSA, elliptic curve, lattice/LWE, ZKP, padding oracle, hash, CRC, RC4, PRNG and SPN attacks. Each links to the technique file with full details and code. Read this file once triage points at one of these attack families.
+
+## Table of Contents
+
+- [RSA Attacks](#rsa-attacks)
+- [Elliptic Curve Attacks](#elliptic-curve-attacks)
+- [Lattice / LWE Attacks](#lattice--lwe-attacks)
+- [ZKP & Constraint Solving](#zkp--constraint-solving)
+- [Modern Cipher Attacks (Additional)](#modern-cipher-attacks-additional)
+- [Introspective CRC via GF(2) Linear Algebra](#introspective-crc-via-gf2-linear-algebra)
+- [CBC Padding Oracle Attack](#cbc-padding-oracle-attack)
+- [Bleichenbacher RSA Padding Oracle (ROBOT)](#bleichenbacher-rsa-padding-oracle-robot)
+- [Birthday Attack / Meet-in-the-Middle](#birthday-attack--meet-in-the-middle)
+- [CRC32 Collision-Based Signature Forgery (iCTF 2013)](#crc32-collision-based-signature-forgery-ictf-2013)
+- [Blum-Goldwasser Bit-Extension Oracle (PlaidCTF 2013)](#blum-goldwasser-bit-extension-oracle-plaidctf-2013)
+- [Hash Length Extension Attack](#hash-length-extension-attack)
+- [Compression Oracle (CRIME-Style)](#compression-oracle-crime-style)
+- [RC4 Second-Byte Bias](#rc4-second-byte-bias)
+- [RSA Multiplicative Homomorphism Signature Forgery](#rsa-multiplicative-homomorphism-signature-forgery)
+- [Common Patterns](#common-patterns)
+- [C srand/rand Prediction via ctypes (L3akCTF 2024, MireaCTF)](#c-srandrand-prediction-via-ctypes-l3akctf-2024-mireactf)
+- [V8 XorShift128+ (Math.random) State Recovery](#v8-xorshift128-mathrandom-state-recovery)
+- [MT State Recovery from Float Outputs (PHD CTF Quals 2012)](#mt-state-recovery-from-float-outputs-phd-ctf-quals-2012)
+- [Chaotic PRNG (Logistic Map)](#chaotic-prng-logistic-map)
+- [SPN S-box Intersection Attack](#spn-s-box-intersection-attack)
 
 ## RSA Attacks
 

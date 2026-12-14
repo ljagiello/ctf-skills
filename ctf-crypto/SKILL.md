@@ -60,7 +60,7 @@ brew install hashcat
 - [post-quantum.md](post-quantum.md) - Post-quantum recognition: ML-KEM (Kyber) k=2/3/4 q=3329 etau dv, ML-DSA, Falcon, Module-LWE flattening, FO failure oracle, NTT, Kannan/Bai-Galbraith/Arora-Ge/estimator decision tree, Mersenne AJPS details
 - [exotic-crypto.md](exotic-crypto.md) - Exotic algebraic structures (braid group DH / Alexander polynomial, monotone function inversion, tropical semiring residuation, Paillier cryptosystem, Hamming code helical interleaving, ElGamal universal re-encryption, FPE Feistel brute-force, icosahedral symmetry group cipher, Goldwasser-Micali replication oracle)
 - [exotic-crypto-2.md](exotic-crypto-2.md) - Exotic algebraic structures (Part 2, 2017+): BB-84 QKD MITM, ElGamal trivial DLP (B=p-1), Paillier LSB oracle via homomorphic doubling, differential privacy noise cancellation, homomorphic encryption bit-extraction, ElGamal over matrices via Jordan normal form, OSS signature forgery via Pollard, Cayley-Purser decryption without private key, BIP39 partial mnemonic checksum brute force, Asmuth-Bloom CRT threshold recovery, Rabin with polynomial primes, LCG period detection, Vandermonde polynomial coefficient recovery
-- [attack-quick-reference.md](attack-quick-reference.md) - One-line summaries of RSA, ECC, lattice/LWE, ZKP and constraint solving, padding oracle, hash, CRC, RC4, PRNG and SPN attacks, each linked to its technique file
+- [field-notes.md](field-notes.md) - One-line summaries of RSA, ECC, lattice/LWE, ZKP and constraint solving, padding oracle, hash, CRC, RC4, PRNG and SPN attacks, each linked to its technique file
 
 ---
 
@@ -159,7 +159,7 @@ See [modern-ciphers.md](modern-ciphers.md) and [modern-ciphers-2.md](modern-ciph
 
 ## RSA, ECC, Lattice, ZKP and Other Attacks
 
-One-liners for these topics are in [attack-quick-reference.md](attack-quick-reference.md): RSA Attacks; Elliptic Curve Attacks; Lattice / LWE Attacks; ZKP & Constraint Solving; Modern Cipher Attacks (Additional); Introspective CRC via GF(2) Linear Algebra; CBC Padding Oracle Attack; Bleichenbacher RSA Padding Oracle (ROBOT); Birthday Attack / Meet-in-the-Middle; CRC32 Collision-Based Signature Forgery (iCTF 2013); Blum-Goldwasser Bit-Extension Oracle (PlaidCTF 2013); Hash Length Extension Attack; Compression Oracle (CRIME-Style); RC4 Second-Byte Bias; RSA Multiplicative Homomorphism Signature Forgery; Common Patterns; C srand/rand Prediction via ctypes (L3akCTF 2024, MireaCTF); V8 XorShift128+ (Math.random) State Recovery; MT State Recovery from Float Outputs (PHD CTF Quals 2012); Chaotic PRNG (Logistic Map); SPN S-box Intersection Attack.
+One-liners for these topics are in [field-notes.md](field-notes.md): RSA Attacks; Elliptic Curve Attacks; Lattice / LWE Attacks; ZKP & Constraint Solving; Modern Cipher Attacks (Additional); Introspective CRC via GF(2) Linear Algebra; CBC Padding Oracle Attack; Bleichenbacher RSA Padding Oracle (ROBOT); Birthday Attack / Meet-in-the-Middle; CRC32 Collision-Based Signature Forgery (iCTF 2013); Blum-Goldwasser Bit-Extension Oracle (PlaidCTF 2013); Hash Length Extension Attack; Compression Oracle (CRIME-Style); RC4 Second-Byte Bias; RSA Multiplicative Homomorphism Signature Forgery; Common Patterns; C srand/rand Prediction via ctypes (L3akCTF 2024, MireaCTF); V8 XorShift128+ (Math.random) State Recovery; MT State Recovery from Float Outputs (PHD CTF Quals 2012); Chaotic PRNG (Logistic Map); SPN S-box Intersection Attack.
 
 ## Useful Tools
 

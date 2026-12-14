@@ -1,6 +1,23 @@
-# CTF Misc - Technique Quick Reference
+# Misc Field Notes
 
-Quick references for CTFd navigation, classic and Unicode ciphers, encodings, DNS exploitation and restricted shell escapes.
+Quick references that support [`SKILL.md`](SKILL.md): CTFd navigation, classic and Unicode ciphers, encodings, DNS exploitation and restricted shell escapes. Each links to the technique file with full details and code.
+
+## Table of Contents
+
+- [CTFd Platform Navigation (No Browser)](#ctfd-platform-navigation-no-browser)
+- [Useful One-Liners](#useful-one-liners)
+- [Keyboard Shift Cipher](#keyboard-shift-cipher)
+- [Pigpen / Masonic Cipher](#pigpen--masonic-cipher)
+- [ASCII in Numeric Data Columns](#ascii-in-numeric-data-columns)
+- [Backdoor Detection in Source Code](#backdoor-detection-in-source-code)
+- [DNS Exploitation Techniques](#dns-exploitation-techniques)
+- [Unicode Steganography](#unicode-steganography)
+- [UTF-16 Endianness Reversal](#utf-16-endianness-reversal)
+- [Cipher Identification Workflow](#cipher-identification-workflow)
+- [HISTFILE Trick for Restricted Shell File Reads (BCTF 2016)](#histfile-trick-for-restricted-shell-file-reads-bctf-2016)
+- [Levenshtein Distance Oracle Attack (SunshineCTF 2016)](#levenshtein-distance-oracle-attack-sunshinectf-2016)
+- [SECCOMP High-Bit File Descriptor Bypass (33C3 CTF 2016)](#seccomp-high-bit-file-descriptor-bypass-33c3-ctf-2016)
+- [rvim Jail Escape via Python3 (BKP 2017)](#rvim-jail-escape-via-python3-bkp-2017)
 
 ## CTFd Platform Navigation (No Browser)
 

@@ -1,6 +1,6 @@
-# CTF Forensics - Technique Quick Reference
+# Forensics Field Notes
 
-One-line summaries of disk, memory, Windows, Linux, network, steganography, hardware and blockchain forensics techniques. Each links to the technique file with full details and code.
+One-line summaries that support [`SKILL.md`](SKILL.md): disk, memory, Windows, Linux, network, steganography, hardware and blockchain forensics techniques. Each links to the technique file with full details and code.
 
 ## Additional Technique Quick References
 

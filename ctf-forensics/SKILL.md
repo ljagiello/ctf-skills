@@ -53,7 +53,7 @@ gem install zsteg
 - [stego-advanced-2.md](stego-advanced-2.md) - Advanced steganography part 2: video, image transform, and format-specific techniques (video frame accumulation, reversed audio, video frame averaging, JPEG XL TOC permutation steganography, Arnold's Cat Map descrambling, high-resolution SSTV custom FM demodulation, MJPEG FFD9 trailing byte stego, EXIF zlib + Stegano pixel patterns, PDF xref covert channel, C2PA/JUMBF manifest recognition and `exiftool -v3` for unknown APPn segments/private chunks, PDF incremental-update revision recovery, malicious PDF JavaScript/OpenAction/embedded-file triage, ANSI escape code stego, pixel-wise ECB deduplication)
 - [linux-forensics.md](linux-forensics.md) - Linux/app forensics (log analysis, Docker image forensics, attack chains, browser credentials, Firefox history, TFTP, TLS weak RSA, USB audio, Git directory recovery, KeePass v4 cracking, Git reflog/fsck squash recovery, browser artifact analysis (Chrome/Chromium/Firefox history, cookies, downloads, local storage, session restore), corrupted git blob repair via byte brute-force, VBA macro Excel cell data to ELF binary extraction, Python in-memory source recovery via pyrasite)
 - [signals-and-hardware.md](signals-and-hardware.md) - Hardware signal decoding with decode code (VGA frame parsing, HDMI TMDS symbol decode, DisplayPort 8b/10b + LFSR descrambler), Voyager Golden Record audio, Saleae Logic 2 UART decode, Flipper Zero .sub files, side-channel power analysis (DPA), keyboard acoustic side-channel, CD audio disc image steganography (CIRC de-interleaving + spiral rendering), caps-lock LED Morse code from video, Linux input_event keylogger dump parsing, serial UART from WAV audio, USB MIDI Launchpad grid reconstruction
-- [technique-quick-reference.md](technique-quick-reference.md) - One-line summaries of disk, memory, Windows, Linux, network, steganography, hardware and blockchain techniques, each linked to its technique file
+- [field-notes.md](field-notes.md) - One-line summaries of disk, memory, Windows, Linux, network, steganography, hardware and blockchain techniques, each linked to its technique file
 
 ---
 
@@ -277,7 +277,7 @@ See [linux-forensics.md](linux-forensics.md) for full browser credential decrypt
 
 ## Additional Technique Quick References
 
-One-liners for disk, memory, Windows, Linux, network, steganography, hardware and blockchain techniques are in [technique-quick-reference.md](technique-quick-reference.md).
+One-liners for about 70 more techniques are in [field-notes.md](field-notes.md). Check it when the artifact type is covered nowhere above, for example: filesystem carving (FAT16, Ext2 orphaned inodes, BTRFS/APFS/ZFS snapshots, HFS+ resource forks, TrueCrypt), container and cloud images (Docker, Android, KAPE triage), git and archive repair, image and audio stego (F5 DCT, palette, bitplane QR, Arnold's Cat Map, SSTV, DeepSound, reversed audio), hardware captures (I2C, UART from WAV, USB HID/MIDI, power side channels, LED Morse), covert network channels (TCP flags, DNS trailing bytes, packet timing) and KeePass v4 cracking.
 
 ## SMB RID Recycling via LSARPC (Midnight 2026)
 
