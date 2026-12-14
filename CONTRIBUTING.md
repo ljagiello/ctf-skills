@@ -71,6 +71,7 @@ After adding a technique, update the parent `SKILL.md`:
 
 - Add the technique to the **Additional Resources** list if you modified an existing file
 - If you created a new technique file, add a new entry to the list with a relative link
+- Keep the `SKILL.md` body (everything after the frontmatter) at or under 24,000 bytes. Some loaders, such as Antigravity, silently drop the rest, and `tests/test_skill_body_size.py` fails CI above that size. If your change would go over, move one-liner sections into the skill's `field-notes.md` (create it if needed) and leave a short pointer in `SKILL.md`.
 
 ### 4. Update the README table
 

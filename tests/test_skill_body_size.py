@@ -36,8 +36,9 @@ class TestSkillBodySize(unittest.TestCase):
                     size,
                     MAX_BODY_BYTES,
                     f"{skill_dir.name}/SKILL.md body is {size} bytes; only the "
-                    f"first {MAX_BODY_BYTES} are loaded. Move sections into a "
-                    f"reference file and link it from SKILL.md.",
+                    f"first {MAX_BODY_BYTES} are loaded. Move one-liner "
+                    f"sections into {skill_dir.name}/field-notes.md and "
+                    f"link it from SKILL.md (see CONTRIBUTING.md).",
                 )
 
 
