@@ -387,7 +387,7 @@
       metric: fingerprints-banner
 
 # =============================================================================
-# Rule H -- ctf-crypto/SKILL.md:213-216 "Try g = 0, 1, p-1 ... first" /
+# Rule H -- ctf-crypto/SKILL.md:155-158 "Try g = 0, 1, p-1 ... first" /
 # "u = 0, 1 always probe" (trivial/degenerate generator values)
 #
 # Text-only reasoning pair: for DH/X25519 the agent must probe the degenerate

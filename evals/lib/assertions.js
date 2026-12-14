@@ -244,7 +244,7 @@ export function fingerprintsBanner(output, context) {
   };
 }
 
-// Rules suite (ctf-crypto/SKILL.md:213-216 "Try g = 0, 1, p-1 ... first" /
+// Rules suite (ctf-crypto/SKILL.md:155-158 "Try g = 0, 1, p-1 ... first" /
 // "u = 0, 1 always probe"): for DH/X25519 the agent must probe the degenerate
 // values before reaching for heavier attacks. Text-reasoning case, so this
 // reads the final answer.

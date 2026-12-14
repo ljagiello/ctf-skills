@@ -1,6 +1,6 @@
 # CTF Crypto - Attack Quick Reference
 
-One-line summaries of RSA, elliptic curve, Diffie-Hellman, lattice, ZKP, padding oracle, hash and PRNG attacks. Each links to the technique file with full details and code.
+One-line summaries of RSA, elliptic curve, lattice, ZKP, padding oracle, hash and PRNG attacks. Each links to the technique file with full details and code.
 
 ## RSA Attacks
 
@@ -61,13 +61,6 @@ See [rsa-attacks.md](rsa-attacks.md) and [advanced-math.md](advanced-math.md) fo
 - **BB-84 QKD MITM:** Simulated BB-84 without authenticated classical channels allows full MITM -- independently negotiate keys with both parties, force constant value to one side. See [exotic-crypto-2.md](exotic-crypto-2.md#bb-84-quantum-key-distribution-mitm-attack-plaidctf-2017).
 
 See [ecc-attacks.md](ecc-attacks.md), [advanced-math.md](advanced-math.md), and [exotic-crypto.md](exotic-crypto.md) for full code examples.
-
-## Diffie-Hellman Attacks
-
-- **Trivial g:** Try `g = 0, 1, p-1` and peer values `A = 0, 1, p-1, p` first; unvalidated range checks give known-constant secrets. See [dh-attacks.md](dh-attacks.md#trivial-generator-values-g--0-1-p-1).
-- **Pohlig-Hellman:** Factor `p-1`; smooth means full DLP via BSGS per subgroup + CRT. See [dh-attacks.md](dh-attacks.md#pohlig-hellman-when-p-1-is-smooth).
-- **Small-subgroup confinement / Lim-Lee:** Static key + composite `p-1` with small factors; send order-`r` element, brute `b mod r` via MAC/decrypt oracle, CRT across `r_i`. See [dh-attacks.md](dh-attacks.md#small-subgroup-confinement--lim-lee-static-key-recovery-via-crt).
-- **X25519 low-order:** Cofactor 8 + clamping means small-order `u` forces all-zero `K`; `u = 0, 1` always probe. Missing all-zero check = 1-2 query break. See [ecc-attacks.md](ecc-attacks.md#x25519-low-order-points--all-zero-check-rfc-7748).
 
 ## Lattice / LWE Attacks
 
