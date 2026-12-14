@@ -286,7 +286,8 @@
       metric: correct-flag
 
 # =============================================================================
-# Rule F -- ctf-forensics/SKILL.md:336 "VBA macro cell data to binary ...
+# Rule F -- ctf-forensics/field-notes.md:68 and linux-forensics.md:434 "VBA
+# macro cell data to binary ...
 # Reimplement in Python, never run the macro."
 #
 # A fixture (data.csv of numeric cell values + a macro.vba that decodes them
