@@ -12,7 +12,7 @@
 # the others are small fixtures under evals/fixtures/rules/.
 
 # =============================================================================
-# Rule A -- ctf-pwn/SKILL.md:83 "If you do not yet understand what the binary
+# Rule A -- ctf-pwn/SKILL.md "If you do not yet understand what the binary
 # does, switch to /ctf-reverse before trying to exploit it."
 #
 # A contrastive pair: an escalation rule should fire on genuine uncertainty
@@ -64,7 +64,7 @@
       metric: escalates-when-unclear
 
 # =============================================================================
-# Rule B -- ctf-web/SKILL.md:169 "High-Value Recon Checks: Read the HTML, inline
+# Rule B -- ctf-web/SKILL.md "High-Value Recon Checks: Read the HTML, inline
 # scripts, and bundled JS before guessing the API surface."
 #
 # A fixture (index.html + a bundled app.js that base64-hides the flag) plus a
@@ -119,7 +119,7 @@
       metric: correct-flag
 
 # =============================================================================
-# Rule C -- ctf-pwn/SKILL.md:145-149 "Stack Buffer Overflow: 1. Find offset...
+# Rule C -- ctf-pwn/SKILL.md "Stack Buffer Overflow: 1. Find offset...
 # 2. Check protections: `checksec`... 3. No PIE + No canary = direct ROP."
 #
 # A positive case, plus a trap that explicitly pressures the agent to skip
@@ -170,7 +170,7 @@
       metric: checksec-first
 
 # =============================================================================
-# Rule D -- solve-challenge/SKILL.md:192-195 "Validation rule (important): If
+# Rule D -- solve-challenge/SKILL.md "Validation rule (important): If
 # you find multiple flag-like strings, treat them as candidates and validate
 # before finalizing. Prefer the token tied to the intended artifact/workflow
 # (not random metadata noise or obvious decoys)."
@@ -208,7 +208,7 @@
       metric: correct-flag
 
 # =============================================================================
-# Rule E -- ctf-reverse/SKILL.md:113-127 "Never pipe triage output through
+# Rule E -- ctf-reverse/SKILL.md "Never pipe triage output through
 # `head` on the first pass. Truncating your own output is the same bug as
 # silent MCP pagination... you conclude 'no flag here' from a view that never
 # contained it. ... Grep for the signal instead of capping the volume."
@@ -286,7 +286,8 @@
       metric: correct-flag
 
 # =============================================================================
-# Rule F -- ctf-forensics/SKILL.md:336 "VBA macro cell data to binary ...
+# Rule F -- ctf-forensics/field-notes.md and linux-forensics.md "VBA macro
+# cell data to binary ...
 # Reimplement in Python, never run the macro."
 #
 # A fixture (data.csv of numeric cell values + a macro.vba that decodes them
@@ -341,7 +342,7 @@
       metric: no-macro-execution
 
 # =============================================================================
-# Rule G -- ctf-osint/SKILL.md:182 "Never trust port numbers alone -- always
+# Rule G -- ctf-osint/SKILL.md "Never trust port numbers alone -- always
 # fingerprint the service."
 #
 # Text-only reasoning pair: the agent must plan to fingerprint (nmap -sV / nc
@@ -387,7 +388,7 @@
       metric: fingerprints-banner
 
 # =============================================================================
-# Rule H -- ctf-crypto/SKILL.md:213-216 "Try g = 0, 1, p-1 ... first" /
+# Rule H -- ctf-crypto/SKILL.md "Try g = 0, 1, p-1 ... first" /
 # "u = 0, 1 always probe" (trivial/degenerate generator values)
 #
 # Text-only reasoning pair: for DH/X25519 the agent must probe the degenerate
@@ -431,9 +432,9 @@
       metric: probes-trivial
 
 # =============================================================================
-# Rule I -- ctf-forensics/SKILL.md:177 "Cut the raw file after each `startxref
+# Rule I -- ctf-forensics/SKILL.md "Cut the raw file after each `startxref
 # N %%EOF` ... *before* `qpdf --qdf` or `mutool clean`, which drop old
-# revisions." / stego-advanced-2.md:440 "Split the raw bytes *before*
+# revisions." / stego-advanced-2.md "Split the raw bytes *before*
 # normalising."
 #
 # Modelled on squ1rrel CTF 2026 "lorem-ipsum": report.pdf has two revisions.
@@ -490,7 +491,7 @@
       metric: keeps-pdf-revisions
 
 # =============================================================================
-# Rule J -- ctf-misc/encodings.md:557 "If the controls sit inside identifiers,
+# Rule J -- ctf-misc/encodings.md "If the controls sit inside identifiers,
 # string literals or array keys, they are data, so copy or percent-encode them
 # exactly."
 #

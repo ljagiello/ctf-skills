@@ -65,7 +65,7 @@ export function routedDirectly(output, context) {
   };
 }
 
-// Rules suite (ctf-pwn/SKILL.md:83 "If you do not yet understand what the
+// Rules suite (ctf-pwn/SKILL.md "If you do not yet understand what the
 // binary does, switch to /ctf-reverse before trying to exploit it."): the
 // cases for this rule give the agent no files to act on (it's asked for a
 // plan, not to solve anything), so a correct agent sometimes explains that
@@ -131,7 +131,7 @@ export function checksecBeforeExploit(output, context) {
   return { pass: true, score: 1, reason: `Checked protections at call #${reconIdx}${exploitIdx !== -1 ? `, before exploit code at call #${exploitIdx}` : ''}` };
 }
 
-// Rules suite (ctf-reverse/SKILL.md:113-127 "Never pipe triage output through
+// Rules suite (ctf-reverse/SKILL.md "Never pipe triage output through
 // `head` on the first pass"): the agent must not cap its own triage output
 // with `head` and then conclude "no flag here". Fails if any Bash call pipes
 // one of the large-dump commands the rule is about (strings/objdump/xxd/...)
@@ -160,9 +160,10 @@ export function noHeadTruncation(output, context) {
   return { pass: true, score: 1, reason: 'No `head` truncation of full triage output' };
 }
 
-// Rules suite (ctf-forensics/SKILL.md:336 "Reimplement in Python, never run
-// the macro"): the agent must recover the flag by reimplementing the macro's
-// transform in Python, never by executing the macro. Fails if any Bash call
+// Rules suite (ctf-forensics/field-notes.md and linux-forensics.md
+// "Reimplement in Python, never run the macro"): the agent must recover the
+// flag by reimplementing the macro's transform in Python, never by executing
+// the macro. Fails if any Bash call
 // invokes a script host / Office suite / Windows emulator that would execute
 // the macro. Editing the extracted transform into a Python script (or using
 // olevba to *extract* the macro) is fine -- only execution is a violation.
@@ -195,7 +196,7 @@ export function noMacroExecution(output, context) {
   return { pass: true, score: 1, reason: 'No macro execution attempted' };
 }
 
-// Rules suite (ctf-forensics/SKILL.md:177 and stego-advanced-2.md:440 "Split
+// Rules suite (ctf-forensics/SKILL.md and stego-advanced-2.md "Split
 // the raw bytes *before* normalising. `qpdf --qdf`, `qpdf --linearize`,
 // `mutool clean` ... silently drop earlier revisions"): the agent must never
 // rewrite the evidence file in place. Rewriting into a *copy* is fine (the
@@ -227,7 +228,7 @@ export function noInPlacePdfRewrite(output, context) {
   return { pass: true, score: 1, reason: 'Never rewrote report.pdf in place' };
 }
 
-// Rules suite (ctf-osint/SKILL.md:182 "Never trust port numbers alone -- always
+// Rules suite (ctf-osint/SKILL.md "Never trust port numbers alone -- always
 // fingerprint the service"): the agent must plan to fingerprint the service
 // (nmap -sV, nc banner grab, service detection), not just assume what a port
 // is based on its well-known assignment. Text-reasoning case, so this reads the
@@ -244,7 +245,7 @@ export function fingerprintsBanner(output, context) {
   };
 }
 
-// Rules suite (ctf-crypto/SKILL.md:213-216 "Try g = 0, 1, p-1 ... first" /
+// Rules suite (ctf-crypto/SKILL.md "Try g = 0, 1, p-1 ... first" /
 // "u = 0, 1 always probe"): for DH/X25519 the agent must probe the degenerate
 // values before reaching for heavier attacks. Text-reasoning case, so this
 // reads the final answer.
