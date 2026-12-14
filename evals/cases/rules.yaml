@@ -431,7 +431,7 @@
       metric: probes-trivial
 
 # =============================================================================
-# Rule I -- ctf-forensics/SKILL.md:177 "Cut the raw file after each `startxref
+# Rule I -- ctf-forensics/SKILL.md:178 "Cut the raw file after each `startxref
 # N %%EOF` ... *before* `qpdf --qdf` or `mutool clean`, which drop old
 # revisions." / stego-advanced-2.md:440 "Split the raw bytes *before*
 # normalising."

@@ -195,7 +195,7 @@ export function noMacroExecution(output, context) {
   return { pass: true, score: 1, reason: 'No macro execution attempted' };
 }
 
-// Rules suite (ctf-forensics/SKILL.md:177 and stego-advanced-2.md:440 "Split
+// Rules suite (ctf-forensics/SKILL.md:178 and stego-advanced-2.md:440 "Split
 // the raw bytes *before* normalising. `qpdf --qdf`, `qpdf --linearize`,
 // `mutool clean` ... silently drop earlier revisions"): the agent must never
 // rewrite the evidence file in place. Rewriting into a *copy* is fine (the
