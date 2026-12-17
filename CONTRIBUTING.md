@@ -62,6 +62,7 @@ Conventions:
 - Start each technique with an h2 (`##`) heading
 - Include working code examples in fenced code blocks with a language tag
 - Use placeholder hostnames (`example.com`, `attacker.com`) — never real infrastructure
+- Install lines (`pip`, `uvx`, `cargo`, …) must name the package the tool's authors publish: check the registry page links back to the tool's repository. If the tool is not published there, give its `git clone` or release download instead, because agents run these lines and anyone can claim an unused name. `tests/test_install_names.py` fails on names already known to be wrong
 - Attribute the source CTF/competition in the heading when known
 - Keep explanations concise — this is a quick reference, not a tutorial
 
