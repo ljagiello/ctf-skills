@@ -481,7 +481,7 @@ jadx plugins --install "github:zinja-coder:jadx-ai-mcp"
 # 2. The companion server ships as jadx-mcp-server-<version>.zip on
 #    https://github.com/zinja-coder/jadx-ai-mcp/releases, not on PyPI (the PyPI
 #    "jadx-mcp-server" is a third-party placeholder). Unzip it and launch:
-unzip jadx-mcp-server-<version>.zip
+unzip jadx-mcp-server-*.zip
 uv --directory "$PWD/jadx-mcp-server" run jadx_mcp_server.py
 ```
 

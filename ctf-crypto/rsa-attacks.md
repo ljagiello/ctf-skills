@@ -456,7 +456,7 @@ import math
 # For small-root demo see tests/test_crypto_snippets.py::test_coppersmith_small_root_demo
 # If you have jvdsn/crypto-attacks cloned: from shared.small_roots.howgrave_graham import modular_univariate
 # but that path still needs Sage — prefer native fpylll lattice below.
-# No reliable pip `coppersmith` on PyPI; manual clone if needed:
+# `coppersmith` is not on PyPI (unregistered name, never install it); clone if needed:
 #   git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks
 
 def coppersmith_small_roots(f_coeffs_low, N, X, beta=0.5):
@@ -1006,7 +1006,7 @@ from math import isqrt  # use stdlib isqrt (sympy.isqrt also exists but math is 
 # For small-root demo see tests/test_crypto_snippets.py::test_coppersmith_small_root_demo
 # If you have jvdsn/crypto-attacks cloned: from shared.small_roots.howgrave_graham import modular_univariate
 # but that path still needs Sage — prefer native fpylll lattice below.
-# No reliable pip `coppersmith` on PyPI; manual clone if needed:
+# `coppersmith` is not on PyPI (unregistered name, never install it); clone if needed:
 #   git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks
 
 def coppersmith_small_roots(f_coeffs_low, N, X, beta=0.5):

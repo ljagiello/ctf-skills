@@ -18,6 +18,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 SCANNED_SUFFIXES = {".md", ".sh", ".py", ".yaml", ".yml", ".json", ".toml", ".txt"}
 SKIPPED_DIRS = {".git", ".claude", "node_modules", ".work", "tests"}
+# Eval prompts and assertions name the bad packages on purpose (trap cases),
+# and evals/out holds gitignored run results that quote them.
+SKIPPED_PATHS = {("evals", "cases"), ("evals", "lib"), ("evals", "out")}
 
 # PEP 503-normalized PyPI names -> why they must not be installed.
 BAD_PYPI = {
@@ -110,6 +113,8 @@ def _scanned_files():
     for path in sorted(REPO_ROOT.rglob("*")):
         rel = path.relative_to(REPO_ROOT)
         if any(part in SKIPPED_DIRS for part in rel.parts):
+            continue
+        if rel.parts[:2] in SKIPPED_PATHS:
             continue
         if path.is_file() and path.suffix in SCANNED_SUFFIXES:
             yield path, rel
