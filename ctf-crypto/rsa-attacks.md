@@ -858,8 +858,10 @@ def bleichenbacher_decrypt(c, n, e, oracle, k):
     # Step 2: intervals M = {[2*B, 3*B-1]} narrowed by s
     M = [(2*B, 3*B - 1)]
     # Step 3: loop s search + interval narrowing until single interval size 1
-    # Full interval arithmetic from Bleichenbacher 1998; for CTF use existing lib:
-    #   pip install bleichenbacher  or  RsaCtfTool --attack bleichenbacher --oracle ...
+    # Full interval arithmetic from Bleichenbacher 1998; for CTF use an existing
+    # implementation (no PyPI package; never install one named after the attack):
+    #   git clone https://github.com/jvdsn/crypto-attacks
+    #   attacks/rsa/bleichenbacher.py: attack(padding_oracle, n, e, c) -> m
     # Pseudocode for one narrowing step:
     #   for (a,b) in M:
     #       for r in range(ceil((a*s - 3*B +1)/n), floor((b*s -2*B)/n)+1):

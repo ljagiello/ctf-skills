@@ -2,7 +2,7 @@
 name: ctf-similar-search
 description: Searches for similar CTF challenge writeups using Tavily API for search and content extraction. Use when the user requests finding related challenges, when solve-challenge has failed multiple times and needs reference solutions, or when first identifying a challenge type and seeking examples.
 license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash and Python 3 with requests and tavily packages.
+compatibility: Requires filesystem-based agent (Claude Code or similar) with bash and Python 3 with the requests package.
 allowed-tools: Bash Read Write Glob Grep Skill
 metadata:
   user-invocable: "true"
@@ -17,8 +17,10 @@ Search for similar CTF challenge writeups using Tavily API.
 ## Prerequisites
 
 ```bash
-pip install requests tavily
+pip install requests
 ```
+
+`search.py` calls the Tavily REST API with `requests`, so no Tavily SDK is needed. The PyPI name `tavily` is not Tavily's SDK (that is `tavily-python`); do not install it.
 
 Set your Tavily API key (from https://tavily.com) before running:
 
