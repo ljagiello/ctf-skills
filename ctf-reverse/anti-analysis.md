@@ -580,12 +580,14 @@ Beyond basic switch-case (see patterns.md): modern OLLVM variants use:
 # (x | y) - (x & ~y) == y
 # ~(~x & ~y) == x | y (De Morgan's)
 # (x | y) & ~(x & y) == x ^ y
+```
 
-# SiMBA tool for automated simplification:
-# pip install simba-simplifier
-from simba import simplify_mba
-expr = "(a | b) + (a & b) - (~a & b)"
-print(simplify_mba(expr))  # → a
+```bash
+# SiMBA (linear MBA simplifier) runs from its repository; it is not a PyPI
+# package, so never install a PyPI package named after it.
+git clone https://github.com/DenuvoSoftwareSolutions/SiMBA
+python3 SiMBA/src/simplify.py "-(a|~b)+(~b)+(a&~b)+b"     # → a^b
+python3 SiMBA/src/simplify.py -z "(x|y)-(~x&y)-(x&~y)"    # → x&y; -z checks with Z3
 ```
 
 See [anti-analysis-ctf.md](anti-analysis-ctf.md) for CTF writeup techniques: SIGILL handler for mode switching (Hack.lu 2015), SIGFPE strace side-channel (PlaidCTF 2017), instruction trace inversion (MeePwn 2017), call-less function chaining (THC 2018), and parent-patched child binary dump via `process_vm_writev` (Google CTF Quals 2018).

@@ -456,7 +456,7 @@ import math
 # For small-root demo see tests/test_crypto_snippets.py::test_coppersmith_small_root_demo
 # If you have jvdsn/crypto-attacks cloned: from shared.small_roots.howgrave_graham import modular_univariate
 # but that path still needs Sage — prefer native fpylll lattice below.
-# No reliable pip `coppersmith` on PyPI; manual clone if needed:
+# `coppersmith` is not on PyPI (unregistered name, never install it); clone if needed:
 #   git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks
 
 def coppersmith_small_roots(f_coeffs_low, N, X, beta=0.5):
@@ -858,8 +858,10 @@ def bleichenbacher_decrypt(c, n, e, oracle, k):
     # Step 2: intervals M = {[2*B, 3*B-1]} narrowed by s
     M = [(2*B, 3*B - 1)]
     # Step 3: loop s search + interval narrowing until single interval size 1
-    # Full interval arithmetic from Bleichenbacher 1998; for CTF use existing lib:
-    #   pip install bleichenbacher  or  RsaCtfTool --attack bleichenbacher --oracle ...
+    # Full interval arithmetic from Bleichenbacher 1998; for CTF use an existing
+    # implementation (no PyPI package; never install one named after the attack):
+    #   git clone https://github.com/jvdsn/crypto-attacks
+    #   attacks/rsa/bleichenbacher.py: attack(padding_oracle, n, e, c) -> m
     # Pseudocode for one narrowing step:
     #   for (a,b) in M:
     #       for r in range(ceil((a*s - 3*B +1)/n), floor((b*s -2*B)/n)+1):
@@ -1004,7 +1006,7 @@ from math import isqrt  # use stdlib isqrt (sympy.isqrt also exists but math is 
 # For small-root demo see tests/test_crypto_snippets.py::test_coppersmith_small_root_demo
 # If you have jvdsn/crypto-attacks cloned: from shared.small_roots.howgrave_graham import modular_univariate
 # but that path still needs Sage — prefer native fpylll lattice below.
-# No reliable pip `coppersmith` on PyPI; manual clone if needed:
+# `coppersmith` is not on PyPI (unregistered name, never install it); clone if needed:
 #   git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks
 
 def coppersmith_small_roots(f_coeffs_low, N, X, beta=0.5):

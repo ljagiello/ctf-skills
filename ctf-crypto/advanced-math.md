@@ -373,7 +373,7 @@ for row in res:
 
 ## Coppersmith via Howgrave-Graham Lattice (fpylll primary)
 
-Pure-Python Coppersmith -- same `fplll` as Sage, `uv` only. Keep `X` explicit, `beta=0.5`, monic check `lc==1` else `inv_lc`. `flatter` optional for `dim>100` (`cargo install flatter` -- ~26x, LLL-only).
+Pure-Python Coppersmith -- same `fplll` as Sage, `uv` only. Keep `X` explicit, `beta=0.5`, monic check `lc==1` else `inv_lc`. `flatter` optional for `dim>100` (~26x, LLL-only): a C++ tool built with CMake from https://github.com/keeganryan/flatter (needs GMP, MPFR, fplll, Eigen). The crates.io crate named `flatter` is an unrelated SVG-to-PNG tool, so never install it with cargo.
 
 ```python
 from fpylll import IntegerMatrix, LLL

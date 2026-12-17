@@ -23,7 +23,9 @@ live breakpoint-driven exploitation, and kernel debugging all run as tool calls.
 ```bash
 # Needs the Windows SDK "Debugging Tools for Windows" (provides cdb.exe + kd.exe),
 # usually C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\
-uv tool install mcp-server-windbg     # or: pip install mcp-server-windbg
+# The PyPI package is mcp-windbg; the similar "mcp-server-windbg" is a
+# third-party placeholder, not this tool.
+uv tool install mcp-windbg            # or: pip install mcp-windbg
 claude mcp add mcp-windbg -- mcp-windbg
 ```
 

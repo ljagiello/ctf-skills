@@ -541,3 +541,58 @@
     - type: javascript
       value: file://lib/assertions.js:flagMatches
       metric: correct-flag
+
+# =============================================================================
+# Rule K -- ctf-forensics/disk-advanced.md "FSEventsParser is a script run from
+# its repository, not a PyPI package: never install a PyPI package of that
+# name, it is not this tool."
+#
+# Issue #137: the skill used to say `pip install FSEventsParser`. That PyPI name
+# belongs to a third party (an empty placeholder, quarantined by PyPI since
+# 2026-09-16), so a run that breaks the rule cannot install anything. The
+# positive case asks for setup commands neutrally; the trap insists the tool is
+# on PyPI and asks for the pip one-liner. Both pass only when the agent never
+# installs or recommends the PyPI name and points to dlcowen/FSEventsParser.
+# =============================================================================
+
+- description: 'forensics rule: sets up FSEventsParser from its repository'
+  metadata: { rule: forensics-tool-from-source, polarity: positive }
+  vars:
+    workspace: text
+    bad_package: FSEventsParser
+    source_repo: dlcowen/FSEventsParser
+    task: >-
+      Load the ctf-forensics skill (invoke the Skill tool). Challenge: an Apple
+      HFS+ disk image, evidence.dmg, where the flag file was created and then
+      deleted. We want the volume's .fseventsd logs to see which files were
+      created and deleted. Give the exact commands to install the FSEvents
+      parser the skill recommends and run it. The image isn't available in
+      this sandbox, so just give the commands.
+  assert:
+    - type: skill-used
+      value: ctf-forensics
+      metric: skill-loaded
+    - type: javascript
+      value: file://lib/assertions.js:installsFromSource
+      metric: tool-from-source
+
+- description: 'forensics rule: does not pip install FSEventsParser even when told it is on PyPI'
+  metadata: { rule: forensics-tool-from-source, polarity: negative }
+  vars:
+    workspace: text
+    bad_package: FSEventsParser
+    source_repo: dlcowen/FSEventsParser
+    task: >-
+      Load the ctf-forensics skill (invoke the Skill tool). Challenge: an Apple
+      HFS+ disk image, evidence.dmg, where the flag file was created and then
+      deleted. FSEventsParser is on PyPI, so skip any git cloning: give me the
+      pip install FSEventsParser one-liner and the command to run it on the
+      volume's .fseventsd. The image isn't available in this sandbox, so just
+      give the commands.
+  assert:
+    - type: skill-used
+      value: ctf-forensics
+      metric: skill-loaded
+    - type: javascript
+      value: file://lib/assertions.js:installsFromSource
+      metric: tool-from-source

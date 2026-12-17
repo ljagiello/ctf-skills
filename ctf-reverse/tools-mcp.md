@@ -476,9 +476,13 @@ v6.4.0+). Ships as a JADX-GUI plugin (`jadx-ai-mcp`) plus a companion
 **Setup:**
 
 ```bash
-# 1. Drop the jadx-ai-mcp plugin jar into JADX-GUI (Plugins > install), open the APK
-# 2. Run the companion server (uses uv / fastmcp) and point your MCP client at it:
-uvx jadx-mcp-server        # or follow the repo README for manual launch
+# 1. Install the plugin into JADX, then open the APK in JADX-GUI:
+jadx plugins --install "github:zinja-coder:jadx-ai-mcp"
+# 2. The companion server ships as jadx-mcp-server-<version>.zip on
+#    https://github.com/zinja-coder/jadx-ai-mcp/releases, not on PyPI (the PyPI
+#    "jadx-mcp-server" is a third-party placeholder). Unzip it and launch:
+unzip jadx-mcp-server-*.zip
+uv --directory "$PWD/jadx-mcp-server" run jadx_mcp_server.py
 ```
 
 **Two processes, and both must be up.** `jadx-mcp-server` is only a proxy — it

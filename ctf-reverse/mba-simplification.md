@@ -18,7 +18,7 @@ uv pip install "msynth @ git+https://github.com/mrphrazer/msynth.git" z3-solver
 uv pip install "miasm @ git+https://github.com/cea-sec/miasm.git@1dc5fa9"
 ```
 
-> Note: msynth is not on PyPI (`uv pip install msynth` fails with "not found in the package registry") — install from the git URL. Pin miasm to commit `1dc5fa9`: the PyPI miasm release imports the long-dead `imp` module and breaks on Python 3.12+. Smoke test: `python -c "from msynth import Simplifier, Synthesizer"`.
+> Note: msynth is not on PyPI. Install it only from the git URL above, and never install a bare `msynth` from PyPI: the name is unregistered, so anything published there later is not this project. Pin miasm to commit `1dc5fa9`: the PyPI miasm release imports the long-dead `imp` module and breaks on Python 3.12+. Smoke test: `python -c "from msynth import Simplifier, Synthesizer"`.
 
 ### Simplifier Path (Oracle Lookup)
 

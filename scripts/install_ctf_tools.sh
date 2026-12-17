@@ -153,7 +153,7 @@ PIP_PACKAGES=(
   "fpylll==0.6.4:fpylll"
   "py_ecc==8.0.0:py_ecc"
   "ecdsa==0.19.2:ecdsa"
-  # Coppersmith — no reliable PyPI package as of 2026-09 (pip install coppersmith not found);
+  # Coppersmith — not a PyPI package (the name is unregistered: never install it from PyPI);
   # use manual clone: git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks
   # (fpylll + sympy already enable pure-Python Coppersmith via lattice construction)
   "angr==10.0.4.post1:angr"
@@ -835,7 +835,6 @@ print_manual() {
     if grep -qw "crypto-attacks" <<<"$manuals_lc"; then
       echo "  crypto-attacks (Coppersmith) — git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks"
       echo "               && pip install -r ~/.ctf-tools/crypto-attacks/requirements.txt"
-      echo "               Alternative (flaky): pip install coppersmith  # no reliable PyPI package as of 2026-09"
       echo "               Pure-Python Coppersmith lattice via fpylll + sympy works without Sage"
     fi
     if grep -qw "steghide" <<<"$manuals_lc"; then
@@ -866,7 +865,6 @@ Manual installs (cannot be automated reliably):
                macOS: brew install --cask sage (optional)
   crypto-attacks (Coppersmith) — git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks
                && pip install -r ~/.ctf-tools/crypto-attacks/requirements.txt
-               Alternative (flaky): pip install coppersmith  # no reliable PyPI package as of 2026-09
                Pure-Python Coppersmith lattice via fpylll + sympy works without Sage
   steghide   — Linux: apt install steghide
                Homebrew not available
@@ -884,9 +882,10 @@ MCP servers (optional — agent-driven RE/web, configured in your MCP client):
                    prebuilt release (extension jar + bridge wheel); headless
                    GhidraMCPHeadlessServer, no GUI needed
   JADX MCP       — https://github.com/zinja-coder/jadx-ai-mcp
-                   JADX-GUI plugin + jadx-mcp-server (uvx jadx-mcp-server)
+                   JADX-GUI plugin + jadx-mcp-server-<ver>.zip from its releases
+                   (not on PyPI: that name there is a third-party placeholder)
   WinDbg MCP     — https://github.com/svnscha/mcp-windbg
-                   uv tool install mcp-server-windbg (needs Windows SDK
+                   uv tool install mcp-windbg (needs Windows SDK
                    Debugging Tools: cdb.exe for user mode, kd.exe for kernel)
   Playwright MCP — https://github.com/microsoft/playwright-mcp
                    npx @playwright/mcp@latest
@@ -936,18 +935,12 @@ verify() {
     fi
   done
 
-  # Coppersmith lattice helper — manual clone (no reliable PyPI package)
+  # Coppersmith lattice helper — manual clone (not a PyPI package)
   local crypto_attacks_dir="${HOME}/.ctf-tools/crypto-attacks"
   if [ -d "$crypto_attacks_dir/.git" ] || [ -d "$crypto_attacks_dir" ] && [ -f "$crypto_attacks_dir/requirements.txt" ]; then
     found+=("crypto-attacks")
   else
     missing+=("crypto-attacks (git clone https://github.com/jvdsn/crypto-attacks ~/.ctf-tools/crypto-attacks)")
-  fi
-  # Also hint pure-Python alternative via pip coppersmith (flaky)
-  if python3 -c "import coppersmith" 2>/dev/null; then
-    found+=("py:coppersmith")
-  else
-    missing+=("py:coppersmith (optional — no reliable PyPI package, use crypto-attacks clone)")
   fi
 
   # PayloadsAllTheThings (PAT) — on-demand clone
